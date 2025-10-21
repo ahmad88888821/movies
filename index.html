@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>movies</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Movies Rental System</h1>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search movies..." />
+      <button onclick="searchMovies()">Search</button>
+    </div>
+  </header>
+
+  <div class="movie-grid" id="movieGrid"></div>
+
+  <script>
+    const movies = [
+      {
+        title: "Avatar The Way",
+        date: "2022-12-16",
+        image: "image_974b1076.jpeg"
+      },
+      {
+        title: "The Chronicles of Narnia",
+        date: "2022-11-01",
+        image: "ttt.jpg"
+      },
+      {
+        title: "Violent Night",
+        date: "2022-12-02",
+        image: "eee.jpg"
+      },
+      {
+        title: "Troll",
+        date: "2022-12-01",
+        image: "images (1).jpeg"
+      },
+      {
+        title: "Black Adam",
+        date: "2022-10-21",
+        image: "Black_Adam_(film)_poster.jpg"
+      },
+      {
+        title: "The Woman King",
+        date: "2022-09-15",
+        image: "f91edcb6-37bc-4ec3-b64a-741954153dae.jpg"
+      },
+      {
+        title: "Sayya Safari",
+        date: "2022-11-29",
+        image: "images (2).jpeg"
+      },
+      {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      },
+       {
+        title: "Guillermo del Toro",
+        date: "2022-12-09",
+        image: "images (3).jpeg"
+      }
+    ];
+
+    const movieGrid = document.getElementById("movieGrid");
+
+    function displayMovies(list) {
+      movieGrid.innerHTML = "";
+      list.forEach(movie => {
+        const card = document.createElement("div");
+        card.classList.add("movie-card");
+        card.innerHTML = `
+          <img src="${movie.image}" alt="${movie.title}">
+          <div class="movie-info">
+            <div class="movie-title">${movie.title}</div>
+            <div class="movie-date">${movie.date}</div>
+            <button class="see-btn" onclick="document.write('${movie.title}')">See Image</button>
+          </div>
+        `;
+        movieGrid.appendChild(card);
+      });
+    }
+    function searchMovies() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = movies.filter(movie => movie.title.toLowerCase().includes(query));
+      displayMovies(filtered);
+    }
+
+    displayMovies(movies);
+  </script>
+</body>
+</html>
